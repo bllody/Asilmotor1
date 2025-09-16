@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asil Motor</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+    body { background:#fff; color:#222; line-height:1.6; }
+
+    /* Navbar */
+    header { position:fixed; top:0; left:0; width:100%; display:flex; justify-content:space-between; align-items:center; padding:1rem 3rem; z-index:1000; transition:0.4s; }
+    header.scrolled { background:rgba(0,0,0,0.9); }
+    .logo { font-size:1.8rem; font-weight:bold; color:#fff; }
+    nav ul { list-style:none; display:flex; gap:2rem; }
+    nav a { color:#fff; text-decoration:none; font-weight:500; transition:0.3s; }
+    nav a:hover { color:#e50914; }
+
+    /* Hero */
+    .hero { position:relative; height:100vh; overflow:hidden; }
+    .hero video { width:100%; height:100%; object-fit:cover; }
+    .hero .overlay { position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.55); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:#fff; padding:2rem; }
+    .hero h1 { font-size:3rem; margin-bottom:1rem; }
+    .btn { background:#e50914; color:#fff; padding:0.8rem 1.5rem; text-decoration:none; border-radius:5px; transition:0.3s; margin-top:1rem; display:inline-block; }
+    .btn:hover { background:#b00610; }
+
+    /* About */
+    .about { padding:4rem 2rem; background:#f7f7f7; text-align:center; }
+    .about h2 { font-size:2rem; margin-bottom:1rem; }
+    .about p { max-width:700px; margin:auto; }
+
+    /* Features */
+    .features { padding:4rem 2rem; display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; text-align:center; }
+    .feature { flex:1; min-width:200px; background:#111; color:#fff; padding:2rem; border-radius:10px; transition:0.3s; }
+    .feature:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.2); }
+    .feature h3 { margin-bottom:0.5rem; }
+    .feature p { font-size:0.9rem; }
+
+    /* Ürünler */
+    .products { padding:5rem 2rem; max-width:1200px; margin:auto; }
+    .products h2 { text-align:center; margin-bottom:2rem; font-size:2rem; color:#111; }
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:2rem; }
+    .product-card { background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition:transform 0.3s, box-shadow 0.3s; cursor:pointer; }
+    .product-card:hover { transform:scale(1.05); box-shadow:0 8px 20px rgba(0,0,0,0.2); }
+    .product-card img { width:100%; height:200px; object-fit:cover; }
+    .product-card h3 { padding:1rem; font-size:1.2rem; }
+    .product-card p { padding:0 1rem 1rem; font-weight:bold; color:#e50914; }
+
+    /* Modal */
+    .modal { display:none; position:fixed; z-index:2000; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); backdrop-filter:blur(5px); justify-content:center; align-items:center; }
+    .modal-content { background:#fff; padding:2rem; border-radius:15px; max-width:420px; text-align:center; position:relative; box-shadow:0 8px 25px rgba(0,0,0,0.2); animation:pop 0.3s ease-in-out; }
+    @keyframes pop { from { transform:scale(0.8); opacity:0; } to { transform:scale(1); opacity:1; } }
+    .modal-content h2 { margin-bottom:1rem; font-size:1.8rem; color:#e50914; }
+    .modal-content p { margin:0.5rem 0; }
+    .close { position:absolute; top:10px; right:15px; font-size:1.5rem; cursor:pointer; color:#333; }
+    .modal-content a { display:inline-block; margin-top:1rem; padding:0.7rem 1.2rem; background:#e50914; color:#fff; text-decoration:none; border-radius:5px; transition:0.3s; }
+    .modal-content a:hover { background:#b00610; }
+
+    /* Footer */
+    footer { background:#111; color:#bbb; text-align:center; padding:2rem; margin-top:3rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header id="navbar">
+    <div class="logo">🏍️ Asil Motor</div>
+    <nav>
+      <ul>
+        <li><a href="#">Anasayfa</a></li>
+        <li><a href="#products">Ürünler</a></li>
+        <li><a href="#contact">İletişim</a></li>
+        <li><a href="https://www.google.com/maps/place/Asil+Motor/@38.3902965,27.140886,108m/data=!3m1!1e3!4m6!3m5!1s0x14bbdf007308dbd1:0xcd3679e6794138d3!8m2!3d38.390351!4d27.140857" target="_blank">Konum</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <video autoplay muted loop>
+      <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+    </video>
+    <div class="overlay">
+      <h1>Motor Tutkunlarına Özel</h1>
+      <p>Kaliteli ekipmanlar, modern tasarımlar, uygun fiyat.</p>
+      <a href="products.html" class="btn">Ürünleri Keşfet</a>
+    </div>
+  </section>
+
+  <!-- Hakkımızda -->
+  <section class="about">
+    <h2>Hakkımızda</h2>
+    <p>Asil Motor, 2005 yılından beri motor tutkunlarına kaliteli ekipmanlar sunuyor. Güven, kalite ve uygun fiyat bizim işimiz.</p>
+  </section>
+
+  <!-- Avantajlar -->
+  <section class="features">
+    <div class="feature">
+      <h3>🚚 Ücretsiz Kargo</h3>
+      <p>Belirli ürünlerde ücretsiz kargo fırsatı.</p>
+    </div>
+    <div class="feature">
+      <h3>✅ Orijinal Ürün Garantisi</h3>
+      <p>Tüm ürünlerimiz %100 orijinaldir.</p>
+    </div>
+    <div class="feature">
+      <h3>📞 7/24 Destek</h3>
+      <p>Sorularınız için her zaman buradayız.</p>
+    </div>
+    <div class="feature">
+      <h3>🔄 Kolay İade</h3>
+      <p>İade süreci hızlı ve sorunsuz.</p>
+    </div>
+  </section>
+
+  <!-- Ürünler -->
+  <section class="products" id="products">
+    <h2>Ürünlerimiz</h2>
+    <div class="product-grid">
+      <div class="product-card" data-name="Full Face Kask" data-price="₺1.200" data-address="Akıncılar, Akdoğan Cd. no:14 A D:B, 35380 Buca/İzmir, Türkiye" data-map-link="https://www.google.com/maps/place/Asil+Motor/@38.3902965,27.140886,108m/data=!3m1!1e3!4m6!3m5!1s0x14bbdf007308dbd1:0xcd3679e6794138d3!8m2!3d38.390351!4d27.140857">
+        <img src="images/kask1.jpg" alt="Kask">
+        <h3>Full Face Kask</h3>
+        <p>₺1.200</p>
+      </div>
+      <div class="product-card" data-name="Koruyucu Mont" data-price="₺1.800" data-address="Akıncılar, Akdoğan Cd. no:14 A D:B, 35380 Buca/İzmir, Türkiye" data-map-link="https://www.google.com/maps/place/Asil+Motor/@38.3902965,27.140886,108m/data=!3m1!1e3!4m6!3m5!1s0x14bbdf007308dbd1:0xcd3679e6794138d3!8m2!3d38.390351!4d27.140857">
+        <img src="images/ceket1.jpg" alt="Mont">
+        <h3>Koruyucu Mont</h3>
+        <p>₺1.800</p>
+      </div>
+      <div class="product-card" data-name="Yarış Eldiveni" data-price="₺450" data-address="Akıncılar, Akdoğan Cd. no:14 A D:B, 35380 Buca/İzmir, Türkiye" data-map-link="https://www.google.com/maps/place/Asil+Motor/@38.3902965,27.140886,108m/data=!3m1!1e3!4m6!3m5!1s0x14bbdf007308dbd1:0xcd3679e6794138d3!8m2!3d38.390351!4d27.140857">
+        <img src="images/eldiven1.jpg" alt="Eldiven">
+        <h3>Yarış Eldiveni</h3>
+        <p>₺450</p>
+      </div>
+      <div class="product-card" data-name="Motorcu Botu" data-price="₺1.000" data-address="Akıncılar, Akdoğan Cd. no:14 A D:B, 35380 Buca/İzmir, Türkiye" data-map-link="https://www.google.com/maps/place/Asil+Motor/@38.3902965,27.140886,108m/data=!3m1!1e3!4m6!3m5!1s0x14bbdf007308dbd1:0xcd3679e6794138d3!8m2!3d38.390351!4d27.140857">
+        <img src="images/bot1.jpg" alt="Bot">
+        <h3>Motorcu Botu</h3>
+        <p>₺1.000</p>
+      </div>
+    </div>
+     <div style="text-align:center; margin-top:2rem;">
+    <a href="products.html" class="btn">Daha Fazla</a>
+  </div>
+  </section>  
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" id="close">&times;</span>
+      <h2 id="modal-name"></h2>
+      <p id="modal-price"></p>
+      <p id="modal-address"></p>
+      <a href="#" target="_blank" id="modal-map">Konumu Gör</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Asil Motor. Tüm Hakları Saklıdır.</p>
+    <p>📧 info@asilmotor.com | 📞 +90 532 000 00 00</p>
+  </footer>
+
+  <script>
+    // Navbar scroll efekti
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Modal açma
+    const modal = document.getElementById('modal');
+    const close = document.getElementById('close');
+    const modalName = document.getElementById('modal-name');
+    const modalPrice = document.getElementById('modal-price');
+    const modalAddress = document.getElementById('modal-address');
+    const modalMap = document.getElementById('modal-map');
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('click', () => {
+        modal.style.display = 'flex';
+        modalName.innerText = card.dataset.name;
+        modalPrice.innerText = card.dataset.price;
+        modalAddress.innerText = card.dataset.address;
+        modalMap.href = card.dataset.mapLink;
+      });
+    });
+
+    close.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', e => { if(e.target == modal) modal.style.display = 'none'; });
+  </script>
+</body>
+</html>
